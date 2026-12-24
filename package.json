@@ -1,0 +1,24 @@
+{
+  "name": "bank-ais",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Автоматизированная информационная система банка (курсовая работа)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node scripts/seed.js",
+    "check-db": "node scripts/check-db.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "express-session": "^1.19.0",
+    "mssql": "^12.8.4",
+    "msnodesqlv8": "^6.3.0"
+  }
+}

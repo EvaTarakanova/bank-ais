@@ -1,0 +1,262 @@
+:root {
+  --bg: #F2F6F3;
+  --panel: #FFFFFF;
+  --text: #202D27;
+  --muted: #77877D;
+  --line: #DCE6DF;
+  --accent: #287A55;
+  --accent-dark: #1D6042;
+  --danger: #B83232;
+  --danger-bg: #FCEDEC;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1 { font-size: 22px; margin: 0 0 16px; }
+
+/* ---------- формы и кнопки ---------- */
+label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid rgba(31, 95, 191, 0.25);
+  border-color: var(--accent);
+}
+
+.field { margin-bottom: 14px; }
+
+.btn {
+  display: inline-block;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.btn:hover { background: var(--accent-dark); }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.btn.secondary { background: #e8ecf4; color: var(--text); }
+.btn.secondary:hover { background: #dbe1ee; }
+.btn.block { width: 100%; }
+
+.alert {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  margin-bottom: 14px;
+}
+.alert[hidden] { display: none; }
+
+/* ---------- страница входа ---------- */
+.login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: 0 6px 24px rgba(20, 30, 60, 0.07);
+}
+.login-card h1 { text-align: center; margin-bottom: 4px; }
+.login-card .sub { text-align: center; color: var(--muted); margin: 0 0 22px; }
+
+/* ---------- каркас кабинета ---------- */
+.layout { display: flex; min-height: 100vh; flex-direction: row-reverse;}
+
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: #114836;
+  color: #dfe6f5;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar .brand { padding: 18px 20px; font-weight: 600; font-size: 17px; color: #fff; }
+.sidebar nav { flex: 1; padding: 4px 8px; }
+.sidebar nav a {
+  display: block;
+  padding: 10px 12px;
+  margin-bottom: 2px;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+.sidebar nav a:hover { background: rgba(255, 255, 255, 0.08); }
+.sidebar nav a.active { background: var(--accent); color: #fff; }
+
+.sidebar .user {
+  padding: 14px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 13px;
+}
+.sidebar .user .name { color: #fff; font-weight: 600; }
+.sidebar .user .role { color: #a9b6d3; margin-bottom: 10px; }
+.sidebar .user button {
+  width: 100%;
+  padding: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+.sidebar .user button:hover { background: rgba(255, 255, 255, 0.1); }
+
+.content { flex: 1; padding: 28px 32px; min-width: 0; }
+
+.placeholder {
+  background: var(--panel);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  color: var(--muted);
+}
+
+/* карточки разделов на главной */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
+.card {
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  color: inherit;
+  text-decoration: none;
+}
+.card:hover { border-color: var(--accent); }
+.card .t { font-weight: 600; margin-bottom: 4px; }
+.card .s { font-size: 13px; color: var(--muted); }
+.card .s.ready { color: #1b7a3d; }
+
+/* таблицы (пригодятся в модулях) */
+table.data { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: var(--radius); overflow: hidden; }
+table.data th, table.data td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+table.data th { background: #eef1f8; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+table.data.clickable tbody tr { cursor: pointer; }
+table.data.clickable tbody tr:hover { background: #f3f6fc; }
+table.data .num { text-align: right; white-space: nowrap; }
+
+/* ---------- панель фильтров ---------- */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.toolbar input[type=search] { flex: 1; min-width: 220px; }
+.toolbar select { width: auto; min-width: 160px; }
+
+/* ---------- статусы ---------- */
+.badge { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 12px; }
+
+/* ---------- кнопки ---------- */
+.btn.danger { background: var(--danger); }
+.btn.danger:hover { background: #8f1e18; }
+.btn.small { padding: 6px 12px; font-size: 13px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+/* ---------- модальные окна ---------- */
+.overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 48px 16px; overflow-y: auto;
+}
+.modal { width: 100%; max-width: 520px; background: var(--panel); border-radius: var(--radius); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25); }
+.modal.wide { max-width: 760px; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.modal-head h2 { margin: 0; font-size: 18px; }
+.modal-head .x { border: 0; background: none; font-size: 26px; line-height: 1; color: var(--muted); cursor: pointer; }
+.modal-body { padding: 20px; }
+
+.form-grid { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.form-grid .field { flex: 1 1 100%; }
+.form-grid .field.half { flex: 1 1 calc(50% - 7px); min-width: 180px; }
+.form-grid .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.form-grid .static { padding: 9px 0; font-weight: 600; }
+.form-grid [data-picker] select { margin-top: 6px; }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+
+.details { display: grid; grid-template-columns: 170px 1fr; gap: 8px 14px; margin: 0 0 8px; }
+.details dt { color: var(--muted); }
+.details dd { margin: 0; }
+.section-title { font-size: 15px; margin: 20px 0 8px; }
+
+/* ---------- операции ---------- */
+.pos { color: #1b7a3d; font-weight: 600; white-space: nowrap; }
+.neg { color: var(--danger); font-weight: 600; white-space: nowrap; }
+.sub { font-size: 12px; color: var(--muted); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; margin-top: 16px;}
+.big-actions { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-bottom: 8px; }
+.big-actions button {
+  text-align: left; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--panel); font: inherit; cursor: pointer; color: var(--text);
+}
+.big-actions button:hover { border-color: var(--accent); }
+.big-actions .t { font-weight: 600; margin-bottom: 4px; }
+.big-actions .s { font-size: 13px; color: var(--muted); }
+
+/* ---------- уведомления ---------- */
+.toast {
+  position: fixed; right: 20px; bottom: 20px; z-index: 200;
+  background: #1c2333; color: #fff; padding: 11px 16px; border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+.toast.error { background: var(--danger); }
+
+/* ---------- карточки счетов клиента ---------- */
+.acc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.acc-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.acc-card.closed { opacity: 0.6; }
+.acc-card .type { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 13px; }
+.acc-card .balance { font-size: 24px; font-weight: 600; margin: 8px 0 4px; }
+.acc-card .number { font-family: Consolas, monospace; letter-spacing: 0.5px; }
+.acc-card .meta { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+@media (max-width: 760px) {
+  .details { grid-template-columns: 1fr; gap: 2px; }
+  .details dd { margin-bottom: 8px; }
+  .layout { flex-direction: column; }
+  .sidebar { width: 100%; }
+  .content { padding: 18px 16px; }
+}
+
+/* ---------- аналитическая панель ---------- */
+.analytics-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-bottom: 16px; }
+.analytics-toolbar .field { width: 180px; margin: 0; }
+.analytics-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 16px 0; }
+.analytics-kpi, .analytics-panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; min-width: 0; }
+.analytics-kpi .k { color: var(--muted); font-size: 13px; }
+.analytics-kpi .v { font-size: 23px; font-weight: 650; margin-top: 7px; overflow-wrap: anywhere; }
+.analytics-kpi .hint { color: var(--muted); font-size: 12px; margin-top: 5px; }
+.analytics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+.analytics-panel h3 { margin: 0 0 16px; font-size: 15px; }
+.analytics-bar-row { display: grid; grid-template-columns: minmax(78px, 105px) minmax(50px, 1fr) minmax(72px, auto); gap: 8px; align-items: center; margin: 11px 0; font-size: 12px; }
+.analytics-bar-label { overflow-wrap: anywhere; color: var(--muted); }
+.analytics-bar-track { height: 10px; background: #edf2ee; border-radius: 8px; overflow: hidden; }
+.analytics-bar-fill { height: 100%; background: var(--accent); border-radius: 8px; min-width: 2px; }
+.analytics-bar-value { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .analytics-grid { grid-template-columns: 1fr; } .analytics-toolbar .field { flex: 1 1 130px; } }

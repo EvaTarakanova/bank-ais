@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет — АИС банка</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Личный кабинет</div>
+      <nav id="nav"></nav>
+      <div class="user">
+        <div class="name" id="user-name"></div>
+        <div class="role" id="user-role"></div>
+        <button id="logout" type="button">Выйти</button>
+      </div>
+    </aside>
+    <main class="content" id="view"></main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/shell.js"></script>
+  <!-- Файлы модулей личного кабинета -->
+  <script src="/js/client/accounts.js"></script>
+  <script src="/js/client/cards.js"></script>
+  <script src="/js/client/requests.js"></script>
+  <script src="/js/client/payments.js"></script>
+  <script src="/js/client/history.js"></script>
+  <script src="/js/client/finance.js"></script>
+  <script>
+    // разделы личного кабинета клиента;
+    initShell({
+      kind: 'client',
+      menu: [
+        { id: 'accounts',   title: 'Мои счета',            module: 2 },
+        { id: 'cards',      title: 'Карты и лимиты',       module: 3 },
+        { id: 'payments',   title: 'Переводы и платежи',   module: '4–5' },
+        { id: 'history',    title: 'История операций',     module: 4 },
+        { id: 'requests',   title: 'Заявки на карту и кредит', module: '3, 6' },
+        { id: 'products',   title: 'Кредиты и вклады',     module: '6–7' },
+      ],
+    });
+  </script>
+</body>
+</html>

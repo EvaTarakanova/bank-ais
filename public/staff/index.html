@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Рабочее место сотрудника — АИС банка</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">АИС банка</div>
+      <nav id="nav"></nav>
+      <div class="user">
+        <div class="name" id="user-name"></div>
+        <div class="role" id="user-role"></div>
+        <button id="logout" type="button">Выйти</button>
+      </div>
+    </aside>
+    <main class="content" id="view"></main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/shell.js"></script>
+  <!-- Файлы модулей рабочего места -->
+  <script src="/js/staff/accounts.js"></script>
+  <script src="/js/staff/clients.js"></script>
+  <script src="/js/staff/operations.js"></script>
+  <script src="/js/staff/card-apps.js"></script>
+  <script src="/js/staff/cards.js"></script>
+  <script src="/js/staff/credit-apps.js"></script>
+  <script src="/js/staff/finance.js"></script>
+  <script src="/js/staff/analytics.js"></script>
+  <script>
+    const R = {
+      OP: 'Операционист',
+      CR: 'Кредитный специалист',
+      AN: 'Аналитик',
+      AD: 'Администратор системы',
+    };
+
+    // разделы рабочего места; roles — кому виден раздел, module — номер модуля из плана
+    initShell({
+      kind: 'employee',
+      menu: [
+        { id: 'clients',      title: 'Клиенты',               roles: [R.OP, R.CR],  module: 1 },
+        { id: 'accounts',     title: 'Счета',                 roles: [R.OP, R.CR],  module: 2 },
+        { id: 'operations',   title: 'Операции и переводы',   roles: [R.OP],        module: '4–5' },
+        { id: 'card-apps',    title: 'Заявки на карты',       roles: [R.OP, R.CR],  module: 3 },
+        { id: 'cards',        title: 'Карты',                 roles: [R.OP, R.CR],  module: 3 },
+        { id: 'credit-apps',  title: 'Кредитные заявки',      roles: [R.CR],        module: 6 },
+        { id: 'products',     title: 'Кредиты и вклады',      roles: [R.CR, R.OP],  module: '6–7' },
+        { id: 'analytics',    title: 'Аналитика',             roles: [R.AN],        module: 8 },
+      ],
+    });
+  </script>
+</body>
+</html>

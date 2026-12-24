@@ -1,0 +1,12 @@
+# Зависимости
+/node_modules
+
+# Сборка
+/.next
+/out
+/build
+
+# Переменные окружения
+.env
+.env.local
+.env.*.local
